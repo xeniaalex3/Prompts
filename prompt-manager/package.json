@@ -9,7 +9,7 @@
     "lint": "eslint",
     "postinstall": "prisma skills sync || exit 0",
     "format": "prettier --write",
-"typecheck": "tsc --noEmit --skipLibCheck",
+    "typecheck": "tsc --noEmit --skipLibCheck"
   },
   "dependencies": {
     "next": "16.4.6",
