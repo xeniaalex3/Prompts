@@ -1,7 +1,7 @@
 allowBuilds:
-  '@parcel/watcher': set this to true or false
-  '@prisma/engines': set this to true or false
-  lefthook: set this to true or false
-  prisma: set this to true or false
+  '@parcel/watcher': false
+  '@prisma/engines': false
+  lefthook: false
+  prisma: false
   sharp: false
   unrs-resolver: false

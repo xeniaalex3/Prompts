@@ -22,7 +22,7 @@ export const SidebarContent = () => {
 
   return (
     <aside
-      className={`border-r border-gray-700 flex flex-col h-full bg-gray-800 transition-[transform,width] duration-300 ease-in-out fixed md:relative left-0 top-0 z-50 md:z-auto w-[80w] sm:w-[320px] ${isCollapsed ? 'md:w-[72px]' : 'md:w-[384px]'}`}
+      className={`border-r border-gray-700 flex flex-col h-full bg-gray-800 transition-[transform,width] duration-300 ease-in-out fixed md:relative left-0 top-0 z-50 md:z-auto w-[80w] sm:w-[320px] ${isCollapsed ? 'md:w-18' : 'md:w-[384px]'}`}
     >
       {isCollapsed && (
         <>
@@ -62,13 +62,21 @@ export const SidebarContent = () => {
                   variant="icon"
                   className="hidden md:inline-flex p-2 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-accent-500 rounded-lg transition-colors"
                   onClick={collapsedSideBar}
+                  title="Minimize sidebar"
+                  aria-label="Minimize sidebar"
                 >
                   <ArrowLeftToLine className="w-5 h-5 text-gray-100" />
                 </Button>
               </header>
             </div>
             <div>
-              <Button className="w-full" size="lg" onClick={handleNewPrompt}>
+              <Button 
+              className="w-full" 
+              size="lg" 
+              onClick={handleNewPrompt}
+              aria-label="New prompt"
+              title="New prompt"
+              >
                 <AddIcon className="w-5 h-5 mr-2" />
                 New Prompt
               </Button>

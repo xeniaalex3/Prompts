@@ -1,0 +1,49 @@
+import { SidebarContent } from '@/components/sidebar/sidebar_content';
+import { render, screen } from '@/lib/test-utils';
+import userEvent from '@testing-library/user-event';
+
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ push: jest.fn() }),
+}));
+
+const makeSut = () => {
+  return render(<SidebarContent />);
+};
+
+describe('SidebarContent', () => {
+const user = userEvent.setup();
+
+  it('should render a new prompt button', () => {
+    makeSut();
+
+    // 'complementary' => The aside tag has an implicit ARIA role; check to see if the aside tag is being rendered in the sidebar-content component
+    expect(screen.getByRole('complementary')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'New prompt' })).toBeVisible();
+  });
+
+  describe('Collapse/Expand', () => {
+    it('It should start in expanded view and display the minimize button', () => {
+      makeSut();
+
+      const aside = screen.getByRole('complementary');
+      expect(aside).toBeVisible();
+
+      const collapseButton = screen.getByRole('button', { name: 'Minimize sidebar' });
+      expect(collapseButton).toBeVisible();
+    });
+
+    it('It should collapse and display the expand button', async () => {
+     makeSut();
+
+      const collapseButton = screen.getByRole('button', { name: 'Minimize sidebar' });
+      expect(collapseButton).toBeVisible();
+
+      await user.click(collapseButton);
+
+      const expandButton = screen.queryByRole('button', {
+        name: 'Expand the sidebar',
+      });
+      expect(expandButton).toBeInTheDocument();
+    })
+  });
+});
