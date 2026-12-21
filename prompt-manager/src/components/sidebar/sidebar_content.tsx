@@ -10,8 +10,9 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Logo } from '../logo/logo';
+import { SidebarContentProps } from '@/@types/sidebar';
 
-export const SidebarContent = () => {
+export const SidebarContent = ({ prompts }: SidebarContentProps) => {
   const router = useRouter();
   const [isCollapsed, setIsCollapsed] = useState(false);
 
@@ -70,12 +71,12 @@ export const SidebarContent = () => {
               </header>
             </div>
             <div>
-              <Button 
-              className="w-full" 
-              size="lg" 
-              onClick={handleNewPrompt}
-              aria-label="New prompt"
-              title="New prompt"
+              <Button
+                className="w-full"
+                size="lg"
+                onClick={handleNewPrompt}
+                aria-label="New prompt"
+                title="New prompt"
               >
                 <AddIcon className="w-5 h-5 mr-2" />
                 New Prompt
@@ -84,6 +85,13 @@ export const SidebarContent = () => {
           </section>
         </>
       )}
+
+      {prompts.map((prompt) => (
+        <div key={prompt.id}>
+          <p>{prompt.name}</p>
+          <p>{prompt.content}</p>
+        </div>
+      ))}
     </aside>
   );
 };

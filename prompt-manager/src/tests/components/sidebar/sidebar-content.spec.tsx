@@ -1,25 +1,45 @@
 import { SidebarContent } from '@/components/sidebar/sidebar_content';
 import { render, screen } from '@/lib/test-utils';
 import userEvent from '@testing-library/user-event';
+import { SidebarContentProps } from '@/@types/sidebar';
 
 const pushMock = jest.fn();
 jest.mock('next/navigation', () => ({
   useRouter: () => ({ push: pushMock }),
 }));
 
-const makeSut = () => {
-  return render(<SidebarContent />);
+const initialPrompts = [
+  {
+    id: '1',
+    name: 'Title 01',
+    content: 'Content 01',
+  },
+];
+
+const makeSut = (
+  { prompts = initialPrompts }: SidebarContentProps = {} as SidebarContentProps
+) => {
+  return render(<SidebarContent prompts={prompts} />);
 };
 
 describe('SidebarContent', () => {
-const user = userEvent.setup();
+  const user = userEvent.setup();
 
-  it('should render a new prompt button', () => {
-    makeSut();
+  describe('base', () => {
+    it('should render a new prompt button', () => {
+      makeSut();
 
-    // 'complementary' => The aside tag has an implicit ARIA role; check to see if the aside tag is being rendered in the sidebar-content component
-    expect(screen.getByRole('complementary')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'New prompt' })).toBeVisible();
+      // 'complementary' => The aside tag has an implicit ARIA role; check to see if the aside tag is being rendered in the sidebar-content component
+      expect(screen.getByRole('complementary')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'New prompt' })).toBeVisible();
+    });
+
+    it('should render a list of prompts', () => {
+      makeSut();
+
+      expect(screen.getByText(initialPrompts[0].name)).toBeInTheDocument();
+      expect(screen.getAllByRole('paragraph'))
+    });
   });
 
   describe('Collapse/Expand', () => {
@@ -29,14 +49,18 @@ const user = userEvent.setup();
       const aside = screen.getByRole('complementary');
       expect(aside).toBeVisible();
 
-      const collapseButton = screen.getByRole('button', { name: 'Minimize sidebar' });
+      const collapseButton = screen.getByRole('button', {
+        name: 'Minimize sidebar',
+      });
       expect(collapseButton).toBeVisible();
     });
 
     it('It should collapse and display the expand button', async () => {
-     makeSut();
+      makeSut();
 
-      const collapseButton = screen.getByRole('button', { name: 'Minimize sidebar' });
+      const collapseButton = screen.getByRole('button', {
+        name: 'Minimize sidebar',
+      });
       expect(collapseButton).toBeVisible();
 
       await user.click(collapseButton);
@@ -45,18 +69,18 @@ const user = userEvent.setup();
         name: 'Expand the sidebar',
       });
       expect(expandButton).toBeInTheDocument();
-    })
+    });
   });
 
   describe('New Prompt', () => {
     it('should navigate the user to the new prompt page', async () => {
       makeSut();
 
-      const newButton = screen.getByRole('button', { name: 'New prompt'});
+      const newButton = screen.getByRole('button', { name: 'New prompt' });
 
       await user.click(newButton);
 
       expect(pushMock).toHaveBeenCalledWith('/new');
-    })
-  })
+    });
+  });
 });
