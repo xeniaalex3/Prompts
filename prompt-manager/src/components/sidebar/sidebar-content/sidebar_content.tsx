@@ -1,7 +1,7 @@
 'use client';
 
 import { startTransition, useState } from 'react';
-import { Button } from '../ui/button';
+import { Button } from '../../ui/button';
 import {
   ArrowLeftToLine,
   X as CloseButton,
@@ -9,9 +9,10 @@ import {
   ArrowRightToLine,
 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Logo } from '../logo/logo';
+import { Logo } from '../../logo/logo';
 import { SidebarContentProps } from '@/@types/sidebar';
-import { Input } from '../ui/input';
+import { Input } from '../../ui/input';
+import { PromptList } from '../../prompt/prompt-list/index';
 
 export const SidebarContent = ({ prompts }: SidebarContentProps) => {
   const router = useRouter();
@@ -113,12 +114,7 @@ export const SidebarContent = ({ prompts }: SidebarContentProps) => {
         </>
       )}
 
-      {prompts.map((prompt) => (
-        <div key={prompt.id}>
-          <p>{prompt.name}</p>
-          <p>{prompt.content}</p>
-        </div>
-      ))}
+     <PromptList prompts={prompts}/>
     </aside>
   );
 };
