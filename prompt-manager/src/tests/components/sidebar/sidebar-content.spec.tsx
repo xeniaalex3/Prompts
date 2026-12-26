@@ -4,8 +4,12 @@ import userEvent from '@testing-library/user-event';
 import { SidebarContentProps } from '@/@types/sidebar';
 
 const pushMock = jest.fn();
+
+let mockSearchParams = new URLSearchParams();
+
 jest.mock('next/navigation', () => ({
   useRouter: () => ({ push: pushMock }),
+  useSearchParams: () => mockSearchParams,
 }));
 
 const initialPrompts = [
@@ -38,7 +42,18 @@ describe('SidebarContent', () => {
       makeSut();
 
       expect(screen.getByText(initialPrompts[0].name)).toBeInTheDocument();
-      expect(screen.getAllByRole('paragraph'))
+      expect(screen.getAllByRole('paragraph'));
+    });
+
+    it('should update the search field as you type', async () => {
+      const text = 'AI';
+      makeSut();
+
+      const searchInput = screen.getByPlaceholderText('Search for prompts...');
+
+      await user.type(searchInput, text);
+
+      expect(searchInput).toHaveValue(text);
     });
   });
 
@@ -83,4 +98,34 @@ describe('SidebarContent', () => {
       expect(pushMock).toHaveBeenCalledWith('/new');
     });
   });
+
+  describe('Search', () => {
+    it('should navigate using a URL encoded string when typing to clear', async () => {
+      const text = 'A B'
+      makeSut();
+
+      const searchInput = screen.getByPlaceholderText('Search for prompts...');
+
+      await user.type(searchInput, text);
+
+      expect(pushMock).toHaveBeenCalled()
+      const lastCall = pushMock.mock.calls.at(-1);
+      expect(lastCall?.[0]).toBe('/?q=A%20B')
+
+      await user.clear(searchInput)
+      const lastClearCall = pushMock.mock.calls.at(-1);
+      expect(lastClearCall?.[0]).toBe('/')
+    });
+  });
+
+  it('should start search field with the search parameter', () => {
+    const text = 'inicial'
+    const searchParams = new URLSearchParams(`q=${text}`)
+    mockSearchParams = searchParams;
+    makeSut();
+
+    const searchInput = screen.getByPlaceholderText('Search for prompts...');
+
+    expect(searchInput).toHaveValue(text)
+  })
 });
