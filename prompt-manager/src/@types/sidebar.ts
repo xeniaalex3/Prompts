@@ -1,9 +1,5 @@
-export interface Prompt {
-  id: string,
-  name: string,
-  content: string
-}
+import { PromptSummary } from "./prompt";
 
 export interface SidebarContentProps {
-  prompts: Prompt[];
+  prompts: PromptSummary[];
 }

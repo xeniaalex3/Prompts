@@ -1,4 +1,4 @@
-import { SidebarContent } from '@/components/sidebar/sidebar_content';
+import { SidebarContent } from '@/components/sidebar/sidebar-content/sidebar_content';
 import { render, screen } from '@/lib/test-utils';
 import userEvent from '@testing-library/user-event';
 import { SidebarContentProps } from '@/@types/sidebar';
