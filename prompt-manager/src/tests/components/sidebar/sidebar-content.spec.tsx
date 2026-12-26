@@ -4,8 +4,12 @@ import userEvent from '@testing-library/user-event';
 import { SidebarContentProps } from '@/@types/sidebar';
 
 const pushMock = jest.fn();
+
+let mockSearchParams = new URLSearchParams();
+
 jest.mock('next/navigation', () => ({
   useRouter: () => ({ push: pushMock }),
+  useSearchParams: () => mockSearchParams,
 }));
 
 const initialPrompts = [
@@ -113,4 +117,15 @@ describe('SidebarContent', () => {
       expect(lastClearCall?.[0]).toBe('/')
     });
   });
+
+  it('should start search field with the search parameter', () => {
+    const text = 'inicial'
+    const searchParams = new URLSearchParams(`q=${text}`)
+    mockSearchParams = searchParams;
+    makeSut();
+
+    const searchInput = screen.getByPlaceholderText('Search for prompts...');
+
+    expect(searchInput).toHaveValue(text)
+  })
 });

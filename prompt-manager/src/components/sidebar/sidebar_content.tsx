@@ -8,15 +8,16 @@ import {
   Plus as AddIcon,
   ArrowRightToLine,
 } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Logo } from '../logo/logo';
 import { SidebarContentProps } from '@/@types/sidebar';
 import { Input } from '../ui/input';
 
 export const SidebarContent = ({ prompts }: SidebarContentProps) => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(searchParams.get('q') ?? '');
 
   const collapsedSideBar = () => setIsCollapsed(true);
   const expandSideBar = () => setIsCollapsed(false);
@@ -28,10 +29,9 @@ export const SidebarContent = ({ prompts }: SidebarContentProps) => {
     setQuery(newQuery);
 
     startTransition(() => {
-const url = newQuery ? `/?q=${encodeURIComponent(newQuery)}` : '/';
-    router.push(url, { scroll: false });
-    })
-    
+      const url = newQuery ? `/?q=${encodeURIComponent(newQuery)}` : '/';
+      router.push(url, { scroll: false });
+    });
   };
 
   return (
