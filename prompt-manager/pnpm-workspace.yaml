@@ -1,5 +1,6 @@
 allowBuilds:
   '@parcel/watcher': false
+  '@prisma/client': set this to true or false
   '@prisma/engines': false
   lefthook: false
   prisma: false

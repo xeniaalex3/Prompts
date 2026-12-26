@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { startTransition, useState } from 'react';
 import { Button } from '../ui/button';
 import {
   ArrowLeftToLine,
@@ -11,15 +11,28 @@ import {
 import { useRouter } from 'next/navigation';
 import { Logo } from '../logo/logo';
 import { SidebarContentProps } from '@/@types/sidebar';
+import { Input } from '../ui/input';
 
 export const SidebarContent = ({ prompts }: SidebarContentProps) => {
   const router = useRouter();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [query, setQuery] = useState('');
 
   const collapsedSideBar = () => setIsCollapsed(true);
   const expandSideBar = () => setIsCollapsed(false);
 
   const handleNewPrompt = () => router.push('/new');
+
+  const handleQueryChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const newQuery = event.target.value;
+    setQuery(newQuery);
+
+    startTransition(() => {
+const url = newQuery ? `/?q=${encodeURIComponent(newQuery)}` : '/';
+    router.push(url, { scroll: false });
+    })
+    
+  };
 
   return (
     <aside
@@ -70,6 +83,20 @@ export const SidebarContent = ({ prompts }: SidebarContentProps) => {
                 </Button>
               </header>
             </div>
+
+            <section className="mb-5">
+              <form action="">
+                <Input
+                  name="q"
+                  type="text"
+                  placeholder="Search for prompts..."
+                  autoFocus
+                  onChange={handleQueryChange}
+                  value={query}
+                />
+              </form>
+            </section>
+
             <div>
               <Button
                 className="w-full"
